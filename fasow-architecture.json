@@ -1,0 +1,487 @@
+{
+  "configuration" : { },
+  "description" : "Container- and component-level architecture of the FASOW reflective tower.",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedAgent" : "structurizr-ui",
+  "lastModifiedDate" : "2025-11-27T18:58:50Z",
+  "model" : {
+    "people" : [ {
+      "description" : "Configures and runs simulations.",
+      "id" : "2",
+      "name" : "ABM User",
+      "relationships" : [ {
+        "description" : "Configures experiments via FASOW services",
+        "destinationId" : "1",
+        "id" : "4",
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Configures experiments",
+        "destinationId" : "6",
+        "id" : "13",
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Configures and extends the architecture.",
+      "id" : "3",
+      "name" : "ABM Developer",
+      "relationships" : [ {
+        "description" : "Extends and configures levels and outputs",
+        "destinationId" : "1",
+        "id" : "5",
+        "sourceId" : "3",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Configures levels and extensions",
+        "destinationId" : "7",
+        "id" : "14",
+        "sourceId" : "3",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Configures expected simulation outputs",
+        "destinationId" : "8",
+        "id" : "15",
+        "sourceId" : "3",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "containers" : [ {
+        "description" : "User-facing API to configure simulations.",
+        "documentation" : { },
+        "id" : "6",
+        "name" : "BaseAPI",
+        "relationships" : [ {
+          "description" : "Creates ABM instances for WoM marketing on a given SNS",
+          "destinationId" : "9",
+          "id" : "16",
+          "sourceId" : "6",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Configures calibration parameters for a specific SNS",
+          "destinationId" : "32",
+          "id" : "37",
+          "sourceId" : "6",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container,API",
+        "technology" : "TypeScript"
+      }, {
+        "description" : "Manages levels and modules.",
+        "documentation" : { },
+        "id" : "7",
+        "name" : "TowerHandler",
+        "relationships" : [ {
+          "description" : "Access level",
+          "destinationId" : "9",
+          "id" : "17",
+          "sourceId" : "7",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Access level",
+          "destinationId" : "10",
+          "id" : "18",
+          "sourceId" : "7",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Access level",
+          "destinationId" : "11",
+          "id" : "19",
+          "sourceId" : "7",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Access level",
+          "destinationId" : "12",
+          "id" : "20",
+          "sourceId" : "7",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Configures and extends this level",
+          "destinationId" : "31",
+          "id" : "36",
+          "sourceId" : "7",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "TypeScript"
+      }, {
+        "description" : "Collects and formats output data.",
+        "documentation" : { },
+        "id" : "8",
+        "name" : "DataHandler",
+        "relationships" : [ {
+          "description" : "Access level",
+          "destinationId" : "9",
+          "id" : "21",
+          "sourceId" : "8",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Access level",
+          "destinationId" : "10",
+          "id" : "22",
+          "sourceId" : "8",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Access level",
+          "destinationId" : "11",
+          "id" : "23",
+          "sourceId" : "8",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Access level",
+          "destinationId" : "12",
+          "id" : "24",
+          "sourceId" : "8",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Configures and extends this level",
+          "destinationId" : "31",
+          "id" : "35",
+          "sourceId" : "8",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "TypeScript"
+      }, {
+        "components" : [ {
+          "description" : "Developer-facing API to configure and extend the Calibration Level.",
+          "documentation" : { },
+          "id" : "31",
+          "name" : "MetaAPI",
+          "relationships" : [ {
+            "description" : "Delegates extension and configuration requests",
+            "destinationId" : "33",
+            "id" : "38",
+            "sourceId" : "31",
+            "tags" : "Relationship"
+          }, {
+            "destinationId" : "8",
+            "id" : "39",
+            "sourceId" : "31",
+            "tags" : "Relationship"
+          }, {
+            "destinationId" : "7",
+            "id" : "40",
+            "sourceId" : "31",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component,DeveloperAPI",
+          "technology" : "TypeScript module"
+        }, {
+          "description" : "Defines input parameters and creates ABM instances for WoM marketing.",
+          "documentation" : { },
+          "id" : "32",
+          "name" : "Level",
+          "relationships" : [ {
+            "description" : "Uses extensions to customise calibration behaviour",
+            "destinationId" : "34",
+            "id" : "43",
+            "sourceId" : "32",
+            "tags" : "Relationship"
+          }, {
+            "destinationId" : "6",
+            "id" : "44",
+            "sourceId" : "32",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component,LevelComponent",
+          "technology" : "TypeScript module"
+        }, {
+          "description" : "Implements reflective logic to load and validate extensions.",
+          "documentation" : { },
+          "id" : "33",
+          "name" : "MetaLevel",
+          "relationships" : [ {
+            "description" : "Configures level core behaviour",
+            "destinationId" : "32",
+            "id" : "41",
+            "sourceId" : "33",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Loads and manages extension modules",
+            "destinationId" : "34",
+            "id" : "42",
+            "sourceId" : "33",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component,LevelComponent",
+          "technology" : "TypeScript module"
+        }, {
+          "description" : "Developer-provided extensions for this level.",
+          "documentation" : { },
+          "id" : "34",
+          "name" : "Extensions",
+          "tags" : "Element,Component,LevelComponent",
+          "technology" : "TypeScript modules"
+        } ],
+        "description" : "Defines input and creates ABM instances.",
+        "documentation" : { },
+        "id" : "9",
+        "name" : "Calibration Level",
+        "relationships" : [ {
+          "destinationId" : "10",
+          "id" : "25",
+          "sourceId" : "9",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "TypeScript"
+      }, {
+        "description" : "Defines SNS behavior.",
+        "documentation" : { },
+        "id" : "10",
+        "name" : "Environment Level",
+        "relationships" : [ {
+          "destinationId" : "9",
+          "id" : "26",
+          "sourceId" : "10",
+          "tags" : "Relationship"
+        }, {
+          "destinationId" : "11",
+          "id" : "27",
+          "sourceId" : "10",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "TypeScript"
+      }, {
+        "description" : "Defines agent types and states.",
+        "documentation" : { },
+        "id" : "11",
+        "name" : "Agent Level",
+        "relationships" : [ {
+          "destinationId" : "10",
+          "id" : "28",
+          "sourceId" : "11",
+          "tags" : "Relationship"
+        }, {
+          "destinationId" : "12",
+          "id" : "29",
+          "sourceId" : "11",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "TypeScript"
+      }, {
+        "description" : "Defines actions and transitions.",
+        "documentation" : { },
+        "id" : "12",
+        "name" : "Action Level",
+        "relationships" : [ {
+          "destinationId" : "11",
+          "id" : "30",
+          "sourceId" : "12",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "TypeScript"
+      } ],
+      "description" : "Reflective Tower Architecture for ABM on Social Network Sites.",
+      "documentation" : { },
+      "id" : "1",
+      "name" : "FASOW",
+      "tags" : "Element,Software System"
+    } ]
+  },
+  "name" : "FASOW Architecture",
+  "views" : {
+    "componentViews" : [ {
+      "containerId" : "9",
+      "description" : "Internal component structure of the Calibration Level.",
+      "dimensions" : {
+        "height" : 2908,
+        "width" : 3493
+      },
+      "elements" : [ {
+        "id" : "2",
+        "x" : 870,
+        "y" : 265
+      }, {
+        "id" : "3",
+        "x" : 1750,
+        "y" : 265
+      }, {
+        "id" : "6",
+        "x" : 840,
+        "y" : 865
+      }, {
+        "id" : "7",
+        "x" : 1430,
+        "y" : 870
+      }, {
+        "id" : "8",
+        "x" : 2020,
+        "y" : 865
+      }, {
+        "id" : "31",
+        "x" : 1880,
+        "y" : 1458
+      }, {
+        "id" : "32",
+        "x" : 1010,
+        "y" : 1458
+      }, {
+        "id" : "33",
+        "x" : 1880,
+        "y" : 1980
+      }, {
+        "id" : "34",
+        "x" : 1010,
+        "y" : 1980
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "calibration-level-components",
+      "name" : "Component View: FASOW - Calibration Level",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "13"
+      }, {
+        "id" : "14"
+      }, {
+        "id" : "15"
+      }, {
+        "id" : "35"
+      }, {
+        "id" : "36"
+      }, {
+        "id" : "37"
+      }, {
+        "id" : "38"
+      }, {
+        "id" : "39"
+      }, {
+        "id" : "40"
+      }, {
+        "id" : "41"
+      }, {
+        "id" : "42"
+      }, {
+        "id" : "43"
+      }, {
+        "id" : "44"
+      } ]
+    } ],
+    "configuration" : {
+      "branding" : { },
+      "lastSavedView" : "calibration-level-components",
+      "metadataSymbols" : "SquareBrackets",
+      "styles" : {
+        "elements" : [ {
+          "background" : "#2e8b57",
+          "border" : "Solid",
+          "color" : "#ffffff",
+          "strokeWidth" : 2,
+          "tag" : "API"
+        }, {
+          "background" : "#438dd5",
+          "color" : "#ffffff",
+          "tag" : "Container"
+        }, {
+          "background" : "#2e8b57",
+          "color" : "#ffffff",
+          "tag" : "DeveloperAPI"
+        }, {
+          "background" : "#6a5acd",
+          "color" : "#ffffff",
+          "tag" : "LevelComponent"
+        }, {
+          "background" : "#08427b",
+          "color" : "#ffffff",
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "background" : "#1168bd",
+          "color" : "#ffffff",
+          "tag" : "Software System"
+        } ]
+      },
+      "terminology" : { }
+    },
+    "containerViews" : [ {
+      "description" : "Container view of the FASOW architecture.",
+      "elements" : [ {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "fasow-containers",
+      "name" : "Container View: FASOW",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "13"
+      }, {
+        "id" : "14"
+      }, {
+        "id" : "15"
+      }, {
+        "id" : "16"
+      }, {
+        "id" : "17"
+      }, {
+        "id" : "18"
+      }, {
+        "id" : "19"
+      }, {
+        "id" : "20"
+      }, {
+        "id" : "21"
+      }, {
+        "id" : "22"
+      }, {
+        "id" : "23"
+      }, {
+        "id" : "24"
+      }, {
+        "id" : "25"
+      }, {
+        "id" : "26"
+      }, {
+        "id" : "27"
+      }, {
+        "id" : "28"
+      }, {
+        "id" : "29"
+      }, {
+        "id" : "30"
+      } ],
+      "softwareSystemId" : "1"
+    } ]
+  }
+}
